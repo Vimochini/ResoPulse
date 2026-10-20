@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResoPulse · Before you start</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="nebula" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+
+  <main class="login-wrap">
+    <header class="brand">
+      <h1>Before you start</h1>
+      <p>Three short checks, about three minutes. They are done once and help compare answers fairly.</p>
+    </header>
+
+    <section class="panel login-card" id="stepVolume">
+      <h2>1 · Volume</h2>
+      <p class="hint">Put on headphones. Press "Play noise" and set your device volume so the noise is clearly
+        audible but comfortable. Keep that volume for the whole study.</p>
+      <button type="button" id="playNoise" class="ghost">Play noise</button>
+      <button type="button" id="volumeNext" disabled>The volume is set</button>
+    </section>
+
+    <section class="panel login-card" id="stepHeadphones" hidden>
+      <h2>2 · Headphone check</h2>
+      <p class="hint">You will hear three tones. Choose the one that was quietest. Each set plays only once.</p>
+      <p id="trialLabel"></p>
+      <button type="button" id="playTones">Play the three tones</button>
+      <div class="choice-row">
+        <button type="button" class="ghost" data-choice="0" disabled>1st was quietest</button>
+        <button type="button" class="ghost" data-choice="1" disabled>2nd was quietest</button>
+        <button type="button" class="ghost" data-choice="2" disabled>3rd was quietest</button>
+      </div>
+    </section>
+
+    <section class="panel login-card" id="stepColour" hidden>
+      <h2>3 · Colour check</h2>
+      <p class="hint">Type the number you see in the circle. If you cannot see one, choose "I can't see a number".
+        This is a quick screen, not a medical test.</p>
+      <p id="plateLabel"></p>
+      <canvas id="plate" class="plate" width="320" height="320" aria-label="Circle of dots with a hidden number"></canvas>
+      <form id="plateForm" class="stack">
+        <label>
+          Number
+          <input type="number" id="plateAnswer" min="0" max="9" required>
+        </label>
+        <div class="choice-row">
+          <button type="submit">Next</button>
+          <button type="button" id="plateUnsure" class="ghost">I can't see a number</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel login-card" id="stepDone" hidden>
+      <h2>All done</h2>
+      <p id="doneStatus" class="status" role="status"></p>
+      <button type="button" id="startListening" hidden>Start listening</button>
+    </section>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/screening.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResoPulse</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="nebula" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1>ResoPulse</h1>
+      <p>Play a track, shape the visuals until they match the music. Your choices are saved for research.</p>
+    </div>
+    <div class="whoami">
+      <span id="whoami"></span>
+      <button type="button" id="logout" class="small">Log out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel playlist">
+      <h2>Tracks</h2>
+      <input type="search" id="search" placeholder="Search title, family, pitch, loudness…" aria-label="Search tracks">
+      <div id="playlist"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="panel now">
+        <div id="nowPlaying">Select a track to begin</div>
+        <audio id="player" controls preload="none"></audio>
+      </div>
+
+      <canvas id="canvas" width="960" height="540" aria-label="Frequency patterns and spectrum"></canvas>
+
+      <div class="panel controls">
+        <label>
+          Hue <output id="hueOut">200</output>
+          <input type="range" id="hue" min="0" max="360" value="200">
+        </label>
+        <label>
+          Saturation <output id="saturationOut">70</output>
+          <input type="range" id="saturation" min="0" max="100" value="70">
+        </label>
+        <label>
+          Lightness <output id="lightnessOut">55</output>
+          <input type="range" id="lightness" min="0" max="100" value="55">
+        </label>
+        <label>
+          Speed <output id="speedOut">5</output>
+          <input type="range" id="speed" min="1" max="10" value="5">
+        </label>
+        <label>
+          Shape
+          <select id="shape">
+            <option value="none">None</option>
+            <option value="circle">Circle</option>
+            <option value="square">Square</option>
+            <option value="triangle">Triangle</option>
+            <option value="star">Star</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <input type="text" id="shapeOther" maxlength="40" placeholder="Describe the shape" aria-label="Describe the shape" hidden>
+
+        <div class="preview">
+          <span id="swatch"></span>
+          <code id="hex"></code>
+        </div>
+
+        <button id="save" type="button" disabled>Save Harmony</button>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credit">
+    Audio: <a href="https://magenta.tensorflow.org/datasets/nsynth">NSynth Dataset</a> by Google Inc.,
+    licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Clips are unmodified; only the file names were changed.
+  </footer>
+
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

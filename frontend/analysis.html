@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResoPulse · Analysis</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="nebula" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1>Analysis</h1>
+      <p>Admin view: who chose which colour for which track. Charts and numbers are produced by Python.</p>
+    </div>
+    <div class="analysis-controls">
+      <label>
+        Participants
+        <select id="group">
+          <option value="all">All participants</option>
+          <option value="screened">Passed both screens</option>
+          <option value="visual">Visual impairment only</option>
+          <option value="hearing">Hearing impairment only</option>
+          <option value="none">No impairment only</option>
+        </select>
+      </label>
+      <label>
+        Group by
+        <select id="category">
+          <option value="colour">Colour family</option>
+          <option value="track">Track</option>
+          <option value="age_band">Age band</option>
+          <option value="visual_impairment">Visual impairment</option>
+          <option value="hearing_impairment">Hearing impairment</option>
+          <option value="phenotype">Self-reported phenotype</option>
+          <option value="musical_training">Musical training</option>
+          <option value="absolute_pitch">Absolute pitch</option>
+          <option value="chromesthesia">Chromesthesia</option>
+          <option value="shape">Shape</option>
+          <option value="colour_vision">Colour screen</option>
+          <option value="headphones">Headphone check</option>
+          <option value="cohort">Cohort</option>
+        </select>
+      </label>
+      <label>
+        Measure
+        <select id="metric">
+          <option value="families">Responses split by colour family</option>
+          <option value="count">Number of responses</option>
+          <option value="mean_lightness">Mean lightness</option>
+          <option value="mean_saturation">Mean saturation</option>
+        </select>
+      </label>
+      <button type="button" id="runAnalysis">Run analysis</button>
+      <button type="button" id="logout" class="small">Log out</button>
+    </div>
+  </header>
+
+  <main class="analysis">
+    <p id="status" class="status" role="status"></p>
+
+    <section class="panel results" hidden>
+      <h2>Totals</h2>
+      <div id="totals" class="cards"></div>
+    </section>
+
+    <section class="panel results" hidden>
+      <h2>Chart</h2>
+      <div id="chart" class="chart-view"><p class="hint">Click "Run analysis" to generate the chart.</p></div>
+      <div class="chart-actions">
+        <button type="button" id="downloadCsv" class="small" disabled>Download data (CSV)</button>
+        <button type="button" id="downloadSvg" class="small" disabled>Download chart (SVG)</button>
+      </div>
+    </section>
+
+    <section class="panel results" hidden>
+      <h2>Summary statistics</h2>
+      <h3 hidden>Per track</h3>
+      <div id="trackTable" hidden></div>
+      <h3 hidden>Re-test consistency</h3>
+      <div id="retestTable" hidden></div>
+      <h3 hidden>Between-group divergence (verified vs control)</h3>
+      <div id="divergenceTable" hidden></div>
+      <h3 hidden>Acoustic correlates (pitch and velocity)</h3>
+      <div id="correlationTable" hidden></div>
+      <h3 hidden>Hue agreement per track (Rayleigh test)</h3>
+      <div id="hueTable" hidden></div>
+      <h3 hidden>Censored mixed models (slider limits modelled, random intercept per participant)</h3>
+      <div id="mixedTable" hidden></div>
+      <h3 hidden>Notes</h3>
+      <ul id="notes" class="hint" hidden></ul>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Individual responses</h2>
+        <button type="button" id="refreshResponses" class="small">Refresh</button>
+      </div>
+      <div id="responsesTable"></div>
+    </section>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

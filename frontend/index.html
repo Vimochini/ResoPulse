@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResoPulse · Sign in</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="nebula" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+
+  <main class="login-wrap">
+    <header class="brand">
+      <h1>ResoPulse</h1>
+      <p>Music, colour and the shape of sound.</p>
+    </header>
+
+    <section class="panel login-card" id="choose">
+      <h2>Choose how to enter</h2>
+      <div class="choice">
+        <button type="button" id="chooseParticipant">Log in as participant</button>
+        <button type="button" id="chooseAdmin" class="ghost">Log in as admin</button>
+      </div>
+    </section>
+
+    <section class="panel login-card" id="participantSection" hidden>
+      <button type="button" class="back" data-back>← Back</button>
+      <h2>Participant</h2>
+
+      <form id="emailForm" class="stack">
+        <label>
+          Email
+          <input type="email" id="emailInput" required autocomplete="email" maxlength="120">
+        </label>
+        <button type="submit">Continue</button>
+        <p class="hint">Returning participants go straight in. New participants fill in a short form.</p>
+      </form>
+
+      <form id="registerForm" class="stack" hidden>
+        <p class="hint">New here. Tell us a little about you, then read and accept the agreement.</p>
+        <label>
+          Name
+          <input type="text" id="regName" required maxlength="60" autocomplete="name">
+        </label>
+        <label>
+          Age
+          <input type="number" id="regAge" required min="10" max="120" step="1">
+        </label>
+        <label>
+          Email (used to recognise you next time)
+          <input type="email" id="regEmail" required readonly maxlength="120">
+        </label>
+        <label>
+          Visual impairment, if any
+          <select id="regVisual">
+            <option value="none">None</option>
+            <option value="low vision">Low vision</option>
+            <option value="colour blindness">Colour blindness</option>
+            <option value="blind">Blind</option>
+            <option value="other">Other</option>
+            <option value="prefer not to say">Prefer not to say</option>
+          </select>
+        </label>
+        <input type="text" id="regVisualOther" maxlength="100" placeholder="Please describe your visual impairment" aria-label="Describe visual impairment" hidden>
+        <label>
+          Do you experience chromesthesia (seeing colours when you hear sounds)?
+          <select id="regChromesthesia">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label>
+          Hearing impairment, if any
+          <select id="regHearing">
+            <option value="none">None</option>
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+            <option value="deaf">Deaf</option>
+            <option value="other">Other</option>
+            <option value="prefer not to say">Prefer not to say</option>
+          </select>
+        </label>
+        <input type="text" id="regHearingOther" maxlength="100" placeholder="Please describe your hearing impairment" aria-label="Describe hearing impairment" hidden>
+
+        <label>
+          Which best describes your experience when you hear sounds?
+          <select id="regPhenotype">
+            <option value="control">I do not see colours or shapes with sound</option>
+            <option value="associator">I picture colours or shapes in my mind's eye</option>
+            <option value="projector">I see colours or shapes in the space around me</option>
+          </select>
+        </label>
+        <label>
+          Formal musical training
+          <select id="regMusic">
+            <option value="none">None</option>
+            <option value="some">Some (lessons or practice)</option>
+            <option value="trained">Trained (degree or professional)</option>
+          </select>
+        </label>
+        <label>
+          Absolute pitch (name a note without a reference)
+          <select id="regPitch">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+
+        <div class="agreement" tabindex="0" aria-label="User agreement">
+          <h3>User agreement</h3>
+          <p>This study records how you match colours and shapes to music. By taking part you agree that:</p>
+          <ul>
+            <li>Your name, age and email, your answers to the questions above (visual and hearing impairment, chromesthesia, how you experience sound, musical training and absolute pitch), and every colour, speed and shape setting you save are collected for academic research.</li>
+            <li>Before the first track you complete a short volume, headphone and colour check. Those results, and basic details of your browser and screen (browser name and version, screen size, colour depth and audio sample rate), are stored with your answers so differences between devices can be checked.</li>
+            <li>Impairment answers are health information. They are used only to compare groups in the analysis, and you may choose "Prefer not to say".</li>
+            <li>Results may appear in reports and papers in anonymised, aggregated form. Your name and email are not published.</li>
+            <li>Taking part is voluntary. You may stop at any time. To withdraw your data or ask a question, email the researcher at <a href="mailto:vvimochini@gmail.com">vvimochini@gmail.com</a> from the address you registered with.</li>
+            <li>Your answers are stored in a research database for analysis by the researcher only.</li>
+          </ul>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="regConsent" required>
+          I have read the user agreement and consent to my information being used for this research.
+        </label>
+
+        <button type="submit">Agree and continue</button>
+      </form>
+
+      <p id="pStatus" class="status" role="status"></p>
+    </section>
+
+    <section class="panel login-card" id="adminSection" hidden>
+      <button type="button" class="back" data-back>← Back</button>
+      <h2>Admin</h2>
+      <form id="adminForm" class="stack">
+        <label>
+          Password
+          <input type="password" id="adminPassword" required autocomplete="current-password" minlength="12"
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}"
+            title="At least 12 characters, with a lowercase letter, an uppercase letter, a digit and a symbol">
+        </label>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="aStatus" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/landing.js"></script>
+</body>
+</html>

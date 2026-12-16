@@ -1,246 +1,194 @@
 # ResoPulse
 
-A browser-based study of crossmodal correspondence: participants listen to single-note clips and set
-the colour (hue, saturation, lightness), motion speed and, if they report chromesthesia, a shape until the
-display matches what they hear. Answers are stored in MongoDB and analysed in Python.
+A browser-based study of crossmodal correspondence. Participants listen to single-note clips and set the colour (hue, saturation, lightness), motion speed and, if they report chromesthesia, a shape until the display matches what they hear. Responses are stored in MongoDB and analysed in Python.
 
-Web side: HTML, CSS, JavaScript, Node.js, Express, MongoDB. Analysis: Python (pymongo, matplotlib, scipy, numpy).
+**Stack.** Web application: HTML, CSS, JavaScript, Node.js, Express and MongoDB. Analysis: Python (pymongo, matplotlib, scipy, numpy).
 
-## How it works, step by step
+## Walkthrough
 
-The screenshots below follow one walk-through from sign-in to the admin analysis. Names and
-emails are made up, and the analysis screenshots use demo data (five made-up participants plus
-the walk-through participant), not real responses.
+The screenshots below follow one session from sign-in to the administrator analysis. All names and email addresses are fictitious. The analysis screenshots use demonstration data (five synthetic participants plus the walkthrough participant), not study responses.
 
 ### Participant
 
-**1. Sign in.** The start page offers two ways in: participant or admin.
+**1. Sign-in.** The start page offers two entry points: participant and administrator.
 
 ![Sign-in page](screenshots/steps/01-sign-in.png)
 
-**2. Enter your email.** The email tells the study whether you are new or returning. A returning
-participant goes straight to the player; a new email leads to the registration form.
+**2. Email entry.** The email address identifies new and returning participants. A returning participant proceeds directly to the player; a new address leads to the registration form.
 
 ![Email entry](screenshots/steps/02-enter-email.png)
 
-**3. Register.** Give your name and age, answer the questions about impairments, how you
-experience sound, musical training and absolute pitch, read the user agreement and tick the
-consent box. Chromesthesia (yes / no / not sure) decides later whether you can choose a shape.
+**3. Registration.** The participant provides name and age, answers questions on impairments, sound experience, musical training and absolute pitch, reads the user agreement and gives consent. The chromesthesia answer (yes / no / not sure) determines whether shape selection is available later.
 
 ![Registration form](screenshots/steps/03-registration-form.png)
 
-**4. Volume set-up.** Put on headphones, press **Play noise** and set your device volume so the
-noise is clearly audible but comfortable. Keep that volume for the whole study, then press
-**The volume is set**.
+**4. Volume set-up.** With headphones on, the participant presses **Play noise** and sets the device volume so that the noise is clearly audible but comfortable. This volume is kept for the whole study, confirmed with **The volume is set**.
 
 ![Volume set-up](screenshots/steps/04-volume-check.png)
 
 ![Noise playing](screenshots/steps/04b-volume-playing.png)
 
-**5. Headphone check.** Press **Play the three tones**. Three tones play; pick the one that was
-quietest. There are six sets. This is a short listening test, not a judgement of your hearing.
+**5. Headphone check.** **Play the three tones** plays three tones, and the participant selects the quietest. Six sets are presented. The check confirms headphone use; it is not a hearing assessment.
 
 ![Headphone check](screenshots/steps/05-headphone-check.png)
 
-**6. Colour check.** You see up to six circles of dots. Type the number you see in each one, or
-press **I can't see a number**. The first circle is a control that everyone should be able to read.
+**6. Colour check.** Up to six dot plates are shown. The participant types the digit in each plate or selects **I can't see a number**. The first plate is a control that every participant should be able to read.
 
 ![Colour check](screenshots/steps/06-colour-check.png)
 
-**7. Done.** The three checks are saved once and cannot be retaken. Press **Start listening**.
+**7. Screening complete.** The three checks are saved once and cannot be retaken. **Start listening** opens the player.
 
 ![Screening complete](screenshots/steps/07-all-done.png)
 
-**8. Choose a track.** The left column lists the 100 clips grouped by instrument family. Use the
-search box to filter by title, family, pitch or loudness.
+**8. Track selection.** The left column lists the 100 clips grouped by instrument family. The search box filters by title, family, pitch or loudness.
 
 ![Track list](screenshots/steps/08-player-tracks.png)
 
-**9. Listen and watch.** Pick a track and press play. The frequency rows and spectrum move with the
-sound, and the readout below shows the detected pitch and strongest component.
+**9. Playback.** During playback the frequency rows and the spectrum follow the sound, and the readout shows the detected pitch and the strongest frequency component.
 
 ![Track playing](screenshots/steps/09-track-playing.png)
 
-**10. Match the visuals.** Adjust **hue**, **saturation**, **lightness** and **speed** until the
-display matches what you hear. If you answered yes to chromesthesia, choose a **shape** too;
-otherwise the shape stays locked to None. The swatch and hex code show the colour you have set.
+**10. Visual matching.** The participant adjusts **hue**, **saturation**, **lightness** and **speed** until the display matches the sound. Participants who answered yes to chromesthesia also select a **shape**; for all others the shape remains fixed at None. The swatch and hex code show the selected colour.
 
 ![Adjusting colour, speed and shape](screenshots/steps/10-adjust-colour-speed-shape.png)
 
-**11. Save.** Press **Save Harmony**. Each track's answer is stored; saving a track again replaces
-the earlier answer for that track (the history is kept for re-test checks).
+**11. Save.** **Save Harmony** stores the response for the current track. Saving the same track again replaces the earlier response; the full history is retained for re-test analysis.
 
 ![Saved](screenshots/steps/11-saved.png)
 
-### Admin
+### Administrator
 
-**12. Log in as admin.** Choose **Log in as admin** and enter the password set with
-`ADMIN_PASSWORD`.
+**12. Administrator login.** **Log in as admin** accepts the password configured in `ADMIN_PASSWORD`.
 
 ![Admin login](screenshots/steps/12-admin-login.png)
 
-**13. Set up the analysis.** Choose which participants to include, how to group them (for example
-colour family, track or chromesthesia) and what to measure, then press **Run analysis**.
+**13. Analysis set-up.** The administrator selects the participant group, the grouping (for example colour family, track or chromesthesia) and the measure, then runs the analysis.
 
 ![Analysis options](screenshots/steps/13-analysis-options.png)
 
-**14. Read the results.** The totals, the chart and the summary statistics are produced by Python.
-The chart can be downloaded as CSV data or as SVG.
+**14. Results.** Totals, the chart and the summary statistics are produced by Python. The chart data can be exported as CSV and the chart as SVG.
 
 ![Analysis chart and summary](screenshots/steps/14-analysis-chart.png)
 
-**15. Check individual responses.** The table lists each saved answer with the participant's
-screening results, colour, speed and shape. An admin can delete an answer from here.
+**15. Individual responses.** The table lists each saved response with the participant's screening results, colour, speed and shape. Responses can be deleted from this view.
 
 ![Individual responses](screenshots/steps/15-analysis-responses.png)
 
-The walk-through participant's screening shows "colour failed, headphones failed" because the
-answers in the walk-through were not chosen to pass. A failed screen is recorded as it is; it does
-not stop the participant saving answers.
+The walkthrough participant's screening is recorded as "colour failed, headphones failed" because the walkthrough answers were not chosen to pass. A failed screen is recorded as is and does not prevent the participant from saving responses.
 
 ## Project layout
 
 | Folder | Contents |
 |---|---|
-| `frontend/` | Browser pages, scripts and styles: `index.html`, `screening.html`, `player.html`, `analysis.html`, `common.js`, `landing.js`, `screening.js`, `app.js`, `admin.js`, `style.css`, `favicon.png` |
-| `backend/` | Node.js and Express server (`server.js`): routes, validation, admin login, MongoDB access |
-| `database/` | `tracks.json`, the track list copied into the `tracks` collection on every start |
-| `analysis/` | Python analysis (`analyze.py`), model check (`validate_model.py`) and `requirements.txt` |
-| `audio/` | The 100 NSynth clips and their credit |
+| `frontend/` | Browser pages, scripts and styles that form the participant and administrator interface: `index.html`, `screening.html`, `player.html`, `analysis.html`, `common.js`, `landing.js`, `screening.js`, `app.js`, `admin.js`, `style.css`, `favicon.png` |
+| `backend/` | Node.js and Express server (`server.js`) that handles routing, input validation, administrator login and MongoDB access |
+| `database/` | `tracks.json`, the track list loaded into the `tracks` collection at every start |
+| `analysis/` | Python analysis (`analyze.py`), model validation (`validate_model.py`) and `requirements.txt` |
+| `audio/` | The 100 NSynth clips used as stimuli, with their credit |
 
-The root holds only `package.json`, `package-lock.json`, `README.md` and `.gitignore`.
+The repository root contains only `package.json`, `package-lock.json`, `README.md` and `.gitignore`.
 
 ## Pages
 
-| Page | Who | What |
+| Page | User | Purpose |
 |---|---|---|
-| `index.html` | everyone | Sign in as participant (email) or admin (password) |
-| `screening.html` | participant | Volume set-up, headphone check and colour screen, once, before the first trial |
-| `player.html` | participant | Pick a track, adjust colour, speed and shape, save the answer |
-| `analysis.html` | admin | One chart and summary statistics, filtered by participant group; individual responses |
+| `index.html` | all | Sign-in as participant (email) or administrator (password) |
+| `screening.html` | participant | Volume set-up, headphone check and colour screen, completed once before the first trial |
+| `player.html` | participant | Track selection, colour, speed and shape adjustment, and saving the response |
+| `analysis.html` | administrator | Chart and summary statistics filtered by participant group, and individual responses |
 
-New participants give name, age, email, visual and hearing impairment ("other" asks for a description;
-"prefer not to say" is allowed and counts in neither the impaired nor the no-impairment group),
-chromesthesia (yes / no / not sure), how they experience sound (control / associator / projector),
-musical training and absolute pitch, then accept the user agreement. A returning participant goes
-straight to the player on later visits in the same browser.
+New participants provide name, age, email, visual and hearing impairment ("other" requests a description; "prefer not to say" is accepted and is counted in neither the impaired nor the unimpaired group), chromesthesia (yes / no / not sure), sound experience (control / associator / projector), musical training and absolute pitch, and then accept the user agreement. On later visits in the same browser a returning participant proceeds directly to the player.
 
 ## Screening
 
-Every participant completes three checks once, before any answer can be saved:
+Each participant completes three checks once, before any response can be saved. Together they confirm that the listening and viewing conditions are adequate for the task.
 
-1. **Volume set-up:** two seconds of white noise at a fixed level; the participant sets a comfortable volume
-   and keeps it for the study.
-2. **Headphone check** (Woods, Siegel, Traer & McDermott, 2017, *Attention, Perception & Psychophysics* 79,
-   2064–2072): six sets of three 200 Hz tones; one is 6 dB quieter (the answer) and one is played in
-   antiphase between the ears, which sounds quieter over loudspeakers but not over headphones. Pass = 5 of 6,
-   as the authors recommend. Tone length (1 s), ramps (0.1 s) and gaps (0.5 s) are this project's choice.
-3. **Colour screen:** one control plate (lightness contrast, readable by everyone) and five plates where a
-   digit is hidden by red-orange vs yellow-green dots of matched lightness. Pass = control read and at most
-   one miss. This is a quick screen for red-green deficiency, not a validated diagnostic test.
+1. **Volume set-up:** two seconds of white noise at a fixed level. The participant sets a comfortable volume and keeps it for the study, so that loudness is comparable across clips.
+2. **Headphone check** (Woods, Siegel, Traer & McDermott, 2017, *Attention, Perception & Psychophysics* 79, 2064–2072): six sets of three 200 Hz tones. One tone is 6 dB quieter (the correct answer) and one is played in antiphase between the ears, which sounds quieter over loudspeakers but not over headphones; loudspeaker listeners therefore tend to fail. Pass criterion: 5 of 6, as recommended by the authors. Tone length (1 s), ramps (0.1 s) and gaps (0.5 s) were chosen for this project.
+3. **Colour screen:** one control plate (lightness contrast, readable by all) and five plates in which a digit is hidden by red-orange and yellow-green dots of matched lightness, so that only hue separates digit from background. Pass criterion: control plate read correctly and at most one miss. This is a brief screen for red-green colour vision deficiency, not a validated diagnostic test.
 
-Results are saved once and cannot be retaken. Browser and display details (user agent, screen size, pixel
-ratio, colour depth, colour gamut, audio sample rate) are stored with the screening and with every answer.
+Results are saved once and cannot be retaken. Browser and display details (user agent, screen size, pixel ratio, colour depth, colour gamut and audio sample rate) are stored with the screening and with every response, so that differences in equipment can be examined in the analysis.
 
-Shapes (circle, square, triangle, star, other) are offered only to participants who answered **yes** to
-chromesthesia; for everyone else the shape is locked to None. The shape is drawn at the loudest point of
-each frequency row, and its frequency and loudness are saved with the answer.
+Shapes (circle, square, triangle, star, other) are offered only to participants who answered **yes** to chromesthesia; for all others the shape is fixed at None. The shape is drawn at the loudest point of each frequency row, and its frequency and loudness are saved with the response.
 
 ## Setup
 
 1. Start MongoDB locally (default `mongodb://127.0.0.1:27017`).
 2. `npm install`
 3. `pip install -r analysis/requirements.txt`
-4. Start the server with an admin password (12+ characters, with a lowercase letter, an uppercase letter,
-   a digit and a symbol; a weaker password disables the admin login):
+4. Start the server with an administrator password of at least 12 characters, containing a lowercase letter, an uppercase letter, a digit and a symbol. A weaker password disables the administrator login.
    ```
    ADMIN_PASSWORD='your-strong-password' npm start
    ```
-   Open http://localhost:3000
+   Then open http://localhost:3000.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `ADMIN_PASSWORD` | none | Admin login; must match `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$` |
-| `PORT` | `3000` | Web port |
-| `MONGO_URL` | `mongodb://127.0.0.1:27017` | MongoDB connection |
+| `ADMIN_PASSWORD` | none | Administrator login; must match `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$` |
+| `PORT` | `3000` | Web server port |
+| `MONGO_URL` | `mongodb://127.0.0.1:27017` | MongoDB connection string |
 | `DB_NAME` | `resopulse` | Database name |
-| `PYTHON` | `python3` | Python used for the analysis |
+| `PYTHON` | `python3` | Python interpreter used for the analysis |
 
 ## Data
 
 | Collection | Contents |
 |---|---|
 | `participants` | Registration answers, consent (version and time) and screening results |
-| `userResponses` | Latest answer per participant and track (a new save overwrites the old one) |
-| `trials` | Every save, kept for re-test consistency |
-| `tracks` | Copy of `database/tracks.json`, refreshed on every start |
+| `userResponses` | Latest response per participant and track; a new save overwrites the previous one |
+| `trials` | Every save, retained to measure re-test consistency |
+| `tracks` | Copy of `database/tracks.json`, refreshed at every start |
 
 ## Player display
 
-- **Frequency rows:** 12 band-pass filters, log-spaced from 60 Hz to 12 kHz; each row draws that band's
-  real waveform.
-- **Spectrum curve:** FFT of 4096 samples (about 10.8 Hz per bin at 44.1 kHz), log axis 30 Hz to 16 kHz.
-- **Lightness slider:** 0–100. Each answer stores the slider range it was made on; answers saved before
-  that change were made on 10–90 and are read with those bounds.
-- **Pitch:** fundamental frequency from the waveform period (YIN method, threshold 0.1), median of recent
-  readings; shown as "unclear" when the signal has no steady period.
-- **Strongest component:** the loudest FFT bin, refined to sub-bin precision with parabolic interpolation.
+- **Frequency rows:** 12 band-pass filters, log-spaced from 60 Hz to 12 kHz. Each row draws the waveform of its band, showing where the energy of the note lies.
+- **Spectrum curve:** FFT of 4096 samples (approximately 10.8 Hz per bin at 44.1 kHz) with smoothing 0.5, on a logarithmic axis from 30 Hz to 16 kHz.
+- **Lightness slider:** 0–100. Each response stores the slider range it was made on; responses saved before this change used 10–90 and are read with those bounds.
+- **Pitch:** fundamental frequency estimated from the waveform period (YIN method, threshold 0.1), taken as the median of recent readings to suppress jitter. It is shown as "unclear" when the signal has no steady period.
+- **Strongest component:** the loudest FFT bin, refined to sub-bin precision by parabolic interpolation.
 
 ## Analysis
 
-The admin page runs `analyze.py` with the chosen participant group, grouping and measure. Python prints the
-summary and one chart (SVG) as JSON; nothing is written to disk. The chart's data can be downloaded as CSV
-and the chart as SVG from the browser.
+The administrator page runs `analyze.py` with the selected participant group, grouping and measure. Python returns the summary and one chart (SVG) as JSON; nothing is written to disk. The chart data can be exported as CSV and the chart as SVG from the browser.
 
 - **Groups:** all, passed both screens, visual impairment, hearing impairment, no impairment.
-- **Group by:** colour family, track, age band, impairments, phenotype, musical training, absolute pitch,
-  chromesthesia, shape, colour screen, headphone check, cohort.
-- **Measures:** responses split by colour family, number of responses, mean lightness, mean saturation.
-- Hue is averaged circularly (350° and 10° average to 0°, not 180°). Bars use each group's average colour.
-- **Re-test consistency:** colour distance ΔE\*uv in CIELUV (sRGB, D65) between the first and latest save of
-  the same track. CIELUV and CIELAB distances diagnose synaesthesia better than RGB or HSV (Rothen et al., 2013).
-- **Cohorts:** a participant who declares associator or projector is a *verified chromesthete* when their
-  mean re-test distance is at or below 40 ΔE\*uv. This threshold is provisional, not from the literature;
-  calibrate it on pilot data (`--retest-threshold`).
-- **Statistics:** Welch's t-test with exact p-values and Hedges' g (verified vs control); Pearson correlations
-  of MIDI pitch and velocity with lightness and saturation, with 95% CIs and Holm correction; Rayleigh test of
-  hue agreement per track (Zar's approximation) with Holm correction; censored (Tobit) mixed models
-  (lightness and saturation ~ MIDI pitch + velocity, random intercept per participant). A value at a slider
-  end is treated as censored (the true value is at or beyond that end), so the model is not biased by the
-  slider limits. Fitted by maximum likelihood with Gauss-Hermite quadrature. 95% CIs and p-values come from a
-  participant bootstrap (100 resamples of whole participants), because Wald intervals are unreliable when
-  participants differ little. Needs 3+ participants and 10+ answers. `validate_model.py` checks the fit
-  against simulated data with a known slope.
+- **Group by:** colour family, track, age band, impairments, phenotype, musical training, absolute pitch, chromesthesia, shape, colour screen, headphone check, cohort.
+- **Measures:** responses by colour family, number of responses, mean lightness, mean saturation.
+- **Hue averaging:** hue is averaged circularly, so 350° and 10° average to 0°, not 180°. Bars are drawn in each group's average colour.
+- **Re-test consistency:** colour distance ΔE\*uv in CIELUV (sRGB, D65) between the first and the latest save of the same track. CIELUV and CIELAB distances identify synaesthesia more reliably than RGB or HSV distances (Rothen et al., 2013).
+- **Cohorts:** a participant who reports associator or projector experience is classed as a *verified chromesthete* when their mean re-test distance is at or below 40 ΔE\*uv. This threshold is provisional and not taken from the literature; it should be calibrated on pilot data (`--retest-threshold`).
+- **Group comparison:** Welch's t-test with exact p-values and Hedges' g, comparing verified chromesthetes with controls without assuming equal variances.
+- **Pitch and loudness effects:** Pearson correlations of MIDI pitch and velocity with lightness and saturation, with 95 % confidence intervals and Holm correction for multiple tests.
+- **Hue agreement:** Rayleigh test per track (Zar's approximation) with Holm correction, testing whether participants choose similar hues for the same note.
+- **Mixed models:** censored (Tobit) mixed models of lightness and saturation on MIDI pitch and velocity, with a random intercept per participant to account for individual baselines. A value at a slider end is treated as censored (the true value lies at or beyond that end), so the slider limits do not bias the estimates. The models are fitted by maximum likelihood with Gauss-Hermite quadrature. 95 % confidence intervals and p-values come from a participant bootstrap (100 resamples of whole participants), because Wald intervals are unreliable when between-participant variation is small. At least 3 participants and 10 responses are required. `validate_model.py` checks the fit against simulated data with a known slope.
 
-Run directly: `python3 analysis/analyze.py --group all --category colour --metric families`
+Direct use: `python3 analysis/analyze.py --group all --category colour --metric families`
 
 ## API
 
-| Method | Path | Who | Purpose |
+| Method | Path | Access | Purpose |
 |---|---|---|---|
-| POST | `/api/participants/lookup` | public | Sign in by email (`registered: false` for a new email) |
-| POST | `/api/participants` | public | Register with consent (409 if the email exists) |
-| GET | `/api/participants/:id` | public | Confirm a stored participant id |
-| POST | `/api/participants/:id/screening` | participant | Save screening results (once) |
+| POST | `/api/participants/lookup` | public | Sign-in by email (`registered: false` for a new email) |
+| POST | `/api/participants` | public | Registration with consent (409 if the email exists) |
+| GET | `/api/participants/:id` | public | Confirms a stored participant id |
+| POST | `/api/participants/:id/screening` | participant | Saves screening results (once) |
 | GET | `/api/tracks` | public | Track list |
-| POST | `/api/responses` | participant | Save an answer (needs screening; overwrites the earlier one for that track) |
-| POST | `/api/admin/login` | public | Admin login, returns a token (5 failed attempts lock for 15 minutes) |
-| POST | `/api/admin/logout` | admin | End the admin session |
-| GET | `/api/admin/responses` | admin | Latest answers with participant details |
-| DELETE | `/api/admin/responses/:id` | admin | Delete an answer and its trial history |
-| POST | `/api/admin/analysis` | admin | Run the analysis: `{ group, category, metric }` |
+| POST | `/api/responses` | participant | Saves a response (requires screening; replaces the earlier response for that track) |
+| POST | `/api/admin/login` | public | Administrator login; returns a 32-byte random token. Five failed attempts lock the login for 15 minutes |
+| POST | `/api/admin/logout` | administrator | Ends the administrator session |
+| GET | `/api/admin/responses` | administrator | Latest responses with participant details |
+| DELETE | `/api/admin/responses/:id` | administrator | Deletes a response and its trial history |
+| POST | `/api/admin/analysis` | administrator | Runs the analysis: `{ group, category, metric }` |
+
+Request bodies are limited to 10 kB, and the administrator password is compared in constant time to prevent timing attacks.
 
 ## Audio and citation
 
-100 clips (`audio/c001.wav` to `c100.wav`) from the NSynth test split, 10 instrument families (the test
-split has no synth_lead). Each clip is a 4-second, 16 kHz note; metadata is in `database/tracks.json`.
+The stimuli are 100 clips (`audio/c001.wav` to `c100.wav`) from the NSynth test split, covering 10 instrument families (the test split contains no synth_lead). Each clip is a 4-second note sampled at 16 kHz; metadata is in `database/tracks.json`.
 
-The NSynth Dataset is made available by Google Inc. under a
-[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-license. Clips are unmodified; only the file names were changed. Cite:
+The NSynth Dataset is made available by Google Inc. under a [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. The clips are unmodified; only the file names were changed. Citation:
 
-> Jesse Engel, Cinjon Resnick, Adam Roberts, Sander Dieleman, Douglas Eck, Karen Simonyan and Mohammad
-> Norouzi. "Neural Audio Synthesis of Musical Notes with WaveNet Autoencoders." 2017. arXiv:1704.01279.
+> Jesse Engel, Cinjon Resnick, Adam Roberts, Sander Dieleman, Douglas Eck, Karen Simonyan and Mohammad Norouzi. "Neural Audio Synthesis of Musical Notes with WaveNet Autoencoders." 2017. arXiv:1704.01279.
 
 ## Licences
 
@@ -248,11 +196,10 @@ Code: MIT (`package.json`). Audio: CC BY 4.0 (NSynth, above); the audio is not c
 
 ## Contact
 
-Researcher: vvimochini@gmail.com (participants use this address to withdraw their data).
+Researcher: vvimochini@gmail.com. Participants may use this address to withdraw their data.
 
 ## Limitations
 
-- Sign-in is by email only, so anyone who knows a participant's email can sign in as them. Suitable for a
-  supervised study with consent, not for sensitive data.
-- Admin sessions live in server memory (8 hours); restarting the server signs the admin out.
-- The participant id is kept in the browser's localStorage; clearing site data signs the participant out.
+- Sign-in uses the email address only, so anyone who knows a participant's email can sign in as that participant. The design suits a supervised study with consent, not sensitive data.
+- Administrator sessions are held in server memory for 8 hours; restarting the server ends them.
+- The participant id is stored in the browser's localStorage; clearing site data signs the participant out.

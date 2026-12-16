@@ -6,15 +6,97 @@ display matches what they hear. Answers are stored in MongoDB and analysed in Py
 
 Web side: HTML, CSS, JavaScript, Node.js, Express, MongoDB. Analysis: Python (pymongo, matplotlib, scipy, numpy).
 
-## Screenshots
+## How it works, step by step
 
-| Sign in | Before you start |
-|---|---|
-| ![Sign-in page](screenshots/index.png) | ![Screening, volume set-up](screenshots/screening.png) |
-| **Player** (track selected, spectrum and frequency rows) | **Admin analysis** |
-| ![Player page](screenshots/player.png) | ![Admin analysis page](screenshots/analysis.png) |
+The screenshots below follow one walk-through from sign-in to the admin analysis. Names and
+emails are made up, and the analysis screenshots use demo data (five made-up participants plus
+the walk-through participant), not real responses.
 
-The admin screenshot uses demo data (five made-up participants), not real responses.
+### Participant
+
+**1. Sign in.** The start page offers two ways in: participant or admin.
+
+![Sign-in page](screenshots/steps/01-sign-in.png)
+
+**2. Enter your email.** The email tells the study whether you are new or returning. A returning
+participant goes straight to the player; a new email leads to the registration form.
+
+![Email entry](screenshots/steps/02-enter-email.png)
+
+**3. Register.** Give your name and age, answer the questions about impairments, how you
+experience sound, musical training and absolute pitch, read the user agreement and tick the
+consent box. Chromesthesia (yes / no / not sure) decides later whether you can choose a shape.
+
+![Registration form](screenshots/steps/03-registration-form.png)
+
+**4. Volume set-up.** Put on headphones, press **Play noise** and set your device volume so the
+noise is clearly audible but comfortable. Keep that volume for the whole study, then press
+**The volume is set**.
+
+![Volume set-up](screenshots/steps/04-volume-check.png)
+
+![Noise playing](screenshots/steps/04b-volume-playing.png)
+
+**5. Headphone check.** Press **Play the three tones**. Three tones play; pick the one that was
+quietest. There are six sets. This is a short listening test, not a judgement of your hearing.
+
+![Headphone check](screenshots/steps/05-headphone-check.png)
+
+**6. Colour check.** You see up to six circles of dots. Type the number you see in each one, or
+press **I can't see a number**. The first circle is a control that everyone should be able to read.
+
+![Colour check](screenshots/steps/06-colour-check.png)
+
+**7. Done.** The three checks are saved once and cannot be retaken. Press **Start listening**.
+
+![Screening complete](screenshots/steps/07-all-done.png)
+
+**8. Choose a track.** The left column lists the 100 clips grouped by instrument family. Use the
+search box to filter by title, family, pitch or loudness.
+
+![Track list](screenshots/steps/08-player-tracks.png)
+
+**9. Listen and watch.** Pick a track and press play. The frequency rows and spectrum move with the
+sound, and the readout below shows the detected pitch and strongest component.
+
+![Track playing](screenshots/steps/09-track-playing.png)
+
+**10. Match the visuals.** Adjust **hue**, **saturation**, **lightness** and **speed** until the
+display matches what you hear. If you answered yes to chromesthesia, choose a **shape** too;
+otherwise the shape stays locked to None. The swatch and hex code show the colour you have set.
+
+![Adjusting colour, speed and shape](screenshots/steps/10-adjust-colour-speed-shape.png)
+
+**11. Save.** Press **Save Harmony**. Each track's answer is stored; saving a track again replaces
+the earlier answer for that track (the history is kept for re-test checks).
+
+![Saved](screenshots/steps/11-saved.png)
+
+### Admin
+
+**12. Log in as admin.** Choose **Log in as admin** and enter the password set with
+`ADMIN_PASSWORD`.
+
+![Admin login](screenshots/steps/12-admin-login.png)
+
+**13. Set up the analysis.** Choose which participants to include, how to group them (for example
+colour family, track or chromesthesia) and what to measure, then press **Run analysis**.
+
+![Analysis options](screenshots/steps/13-analysis-options.png)
+
+**14. Read the results.** The totals, the chart and the summary statistics are produced by Python.
+The chart can be downloaded as CSV data or as SVG.
+
+![Analysis chart and summary](screenshots/steps/14-analysis-chart.png)
+
+**15. Check individual responses.** The table lists each saved answer with the participant's
+screening results, colour, speed and shape. An admin can delete an answer from here.
+
+![Individual responses](screenshots/steps/15-analysis-responses.png)
+
+The walk-through participant's screening shows "colour failed, headphones failed" because the
+answers in the walk-through were not chosen to pass. A failed screen is recorded as it is; it does
+not stop the participant saving answers.
 
 ## Project layout
 

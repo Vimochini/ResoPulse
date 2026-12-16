@@ -6,6 +6,16 @@ display matches what they hear. Answers are stored in MongoDB and analysed in Py
 
 Web side: HTML, CSS, JavaScript, Node.js, Express, MongoDB. Analysis: Python (pymongo, matplotlib, scipy, numpy).
 
+## Screenshots
+
+| Sign in | Before you start |
+|---|---|
+| ![Sign-in page](screenshots/index.png) | ![Screening, volume set-up](screenshots/screening.png) |
+| **Player** (track selected, spectrum and frequency rows) | **Admin analysis** |
+| ![Player page](screenshots/player.png) | ![Admin analysis page](screenshots/analysis.png) |
+
+The admin screenshot uses demo data (five made-up participants), not real responses.
+
 ## Project layout
 
 | Folder | Contents |
